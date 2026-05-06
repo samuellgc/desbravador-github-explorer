@@ -4,7 +4,7 @@ Aplicação client-side para consultar a API REST do GitHub, buscar um usuário,
 
 ## Demo
 
-[URL](https://gentle-lebkuchen-76bf6b.netlify.app/)
+[URL Demo](https://gentle-lebkuchen-76bf6b.netlify.app/)
 
 ## Tecnologias
 
@@ -69,6 +69,10 @@ npm run preview
 ```
 
 A pasta de saída será `dist/`.
+
+## Deploy
+
+O projeto inclui `netlify.toml` para garantir que o Netlify execute `npm run build` e publique a pasta `dist/`. Se o deploy publicar a raiz do projeto, a página aparece sem estilos e sem JavaScript carregado.
 
 ## Testes
 
