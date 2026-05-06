@@ -7,6 +7,9 @@ import { SORT_OPTIONS } from '../utils/repositories.js';
 
 const DEFAULT_SORT = 'stars_desc';
 
+/**
+ * Renderiza a página de detalhes do usuário e sua listagem paginada de repositórios.
+ */
 export async function renderUserPage(app, username) {
   app.innerHTML = loadingTemplate(`Buscando dados de ${username}...`);
 
@@ -22,6 +25,9 @@ export async function renderUserPage(app, username) {
     const repositoryPagination = app.querySelector('#repositoryPagination');
     let currentRequestId = 0;
 
+    /**
+     * Carrega somente a área de repositórios, mantendo o card do usuário renderizado.
+     */
     async function loadRepositories(state, { updateUrl = false } = {}) {
       const queryState = normalizeRepositoryQueryState(state);
       const requestId = ++currentRequestId;
@@ -93,6 +99,9 @@ export async function renderUserPage(app, username) {
   }
 }
 
+/**
+ * Monta o template HTML da página de usuário.
+ */
 function userPageTemplate(user, repositoryCount, selectedSort) {
   const displayName = user.name || user.login;
   const githubUrl = safeGithubUrl(user.html_url);
@@ -173,6 +182,9 @@ function userPageTemplate(user, repositoryCount, selectedSort) {
   `;
 }
 
+/**
+ * Renderiza a grade de repositórios ou o estado vazio.
+ */
 function renderRepositoryList(container, repositories) {
   if (!repositories.length) {
     container.innerHTML = `
@@ -189,6 +201,9 @@ function renderRepositoryList(container, repositories) {
   container.innerHTML = repositories.map(repositoryCardTemplate).join('');
 }
 
+/**
+ * Monta o card de um repositório na listagem.
+ */
 function repositoryCardTemplate(repository) {
   const route = `/repos/${encodeURIComponent(repository.owner.login)}/${encodeURIComponent(
     repository.name,
@@ -223,6 +238,9 @@ function repositoryCardTemplate(repository) {
   `;
 }
 
+/**
+ * Renderiza os controles de paginação da listagem.
+ */
 function renderPagination(container, result, queryState, onPageChange) {
   if (!result.repositories.length) {
     container.innerHTML = '';
@@ -283,6 +301,9 @@ function renderPagination(container, result, queryState, onPageChange) {
   });
 }
 
+/**
+ * Lê os query params da URL e converte para estado da listagem.
+ */
 function getRepositoryQueryState() {
   const params = new URLSearchParams(window.location.search);
 
@@ -292,6 +313,9 @@ function getRepositoryQueryState() {
   });
 }
 
+/**
+ * Valida a ordenação e a página usadas na listagem de repositórios.
+ */
 function normalizeRepositoryQueryState({ sortBy, page }) {
   const parsedPage = Number.parseInt(page, 10);
 
@@ -301,6 +325,9 @@ function normalizeRepositoryQueryState({ sortBy, page }) {
   };
 }
 
+/**
+ * Cria a URL canônica da página de usuário com estado de ordenação e paginação.
+ */
 function createUserRoute(username, { sortBy, page }) {
   const params = new URLSearchParams({
     sort: sortBy,
@@ -310,6 +337,9 @@ function createUserRoute(username, { sortBy, page }) {
   return `/users/${encodeURIComponent(username)}?${params.toString()}`;
 }
 
+/**
+ * Substitui a URL atual pela versão canônica quando query params estão ausentes ou inválidos.
+ */
 function replaceRouteIfNeeded(username, queryState) {
   const normalizedRoute = createUserRoute(username, queryState);
   const currentRoute = `${window.location.pathname}${window.location.search}`;

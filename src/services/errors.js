@@ -1,3 +1,6 @@
+/**
+ * Traduz erros da API do GitHub para mensagens amigáveis ao usuário.
+ */
 export function getGithubErrorMessage(error, resourceLabel = 'recurso') {
   if (!error.response) {
     return 'Não foi possível conectar à API do GitHub. Verifique sua conexão e tente novamente.';

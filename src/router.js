@@ -2,6 +2,9 @@ let currentApp = null;
 let routeTable = [];
 let notFoundRenderer = null;
 
+/**
+ * Inicializa o roteador client-side baseado na History API.
+ */
 export function initRouter({ app, routes, notFound }) {
   currentApp = app;
   routeTable = routes;
@@ -13,6 +16,9 @@ export function initRouter({ app, routes, notFound }) {
   resolveRoute();
 }
 
+/**
+ * Navega para uma rota interna sem recarregar a página.
+ */
 export function navigateTo(path) {
   const currentPath = `${window.location.pathname}${window.location.search}`;
 
@@ -25,6 +31,9 @@ export function navigateTo(path) {
   resolveRoute();
 }
 
+/**
+ * Intercepta cliques em links internos marcados com data-link.
+ */
 function handleInternalLinkClick(event) {
   const link = event.target.closest('a[data-link]');
 
@@ -40,6 +49,9 @@ function handleInternalLinkClick(event) {
   navigateTo(href);
 }
 
+/**
+ * Resolve a rota atual e chama o renderer associado.
+ */
 function resolveRoute() {
   const path = window.location.pathname;
   const matchedRoute = routeTable.find((route) => route.regex.test(path));
@@ -57,6 +69,9 @@ function resolveRoute() {
   focusApp();
 }
 
+/**
+ * Reposiciona o foco no container principal após mudanças de rota.
+ */
 function focusApp() {
   window.scrollTo({ top: 0, behavior: 'auto' });
   currentApp?.focus({ preventScroll: true });

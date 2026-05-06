@@ -1,5 +1,8 @@
 import { escapeHtml } from '../utils/security.js';
 
+/**
+ * Gera o HTML reutilizável para estados de carregamento.
+ */
 export function loadingTemplate(message = 'Carregando...') {
   return `
     <section class="d-flex justify-content-center align-items-center py-5" aria-live="polite">
@@ -11,6 +14,9 @@ export function loadingTemplate(message = 'Carregando...') {
   `;
 }
 
+/**
+ * Gera o HTML reutilizável para estados de erro.
+ */
 export function errorTemplate({ title = 'Ops!', message, actionHref = '/', actionLabel = 'Voltar' }) {
   return `
     <section class="card border-danger-subtle shadow-sm mx-auto feedback-card">
@@ -25,6 +31,9 @@ export function errorTemplate({ title = 'Ops!', message, actionHref = '/', actio
   `;
 }
 
+/**
+ * Gera o HTML reutilizável para estados vazios.
+ */
 export function emptyStateTemplate({ title, message }) {
   return `
     <section class="card border-0 shadow-sm">

@@ -5,7 +5,7 @@ Aplicação client-side para consultar a API REST do GitHub, buscar um usuário,
 ## Demo
 
 ```txt
-https://sua-demo-aqui
+[Demo URL](https://gentle-lebkuchen-76bf6b.netlify.app/)
 ```
 
 ## Tecnologias
@@ -95,6 +95,14 @@ npm test
 npm run build
 ```
 
+## Documentação do sistema
+
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): arquitetura, fluxo principal, rotas e organização de pastas.
+- [`docs/CODE_STANDARDS.md`](docs/CODE_STANDARDS.md): padrões de código, boas práticas, segurança, performance e testes.
+- [`docs/TECHNICAL_DECISIONS.md`](docs/TECHNICAL_DECISIONS.md): decisões técnicas e seus impactos.
+- [`docs/SECURITY.md`](docs/SECURITY.md): medidas de segurança e limites conhecidos.
+- [`docs/TESTING.md`](docs/TESTING.md): estratégia de testes e CI.
+
 ## Hospedagem sugerida
 
 ### Netlify
@@ -135,7 +143,7 @@ Mais detalhes em [`docs/SECURITY.md`](docs/SECURITY.md).
 ```txt
 .github/
   workflows/ci.yml  Pipeline de CI
-docs/             Documentação complementar de testes e segurança
+docs/             Documentação técnica do sistema
 public/           Arquivos estáticos para deploy
 src/
   components/      Feedbacks visuais reutilizáveis

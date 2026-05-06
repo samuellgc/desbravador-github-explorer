@@ -41,11 +41,17 @@ export const githubApi = axios.create({
   },
 });
 
+/**
+ * Busca os dados públicos de um usuário do GitHub.
+ */
 export async function getUser(username) {
   const response = await githubApi.get(`/users/${encodeURIComponent(username)}`);
   return response.data;
 }
 
+/**
+ * Busca os detalhes públicos de um repositório.
+ */
 export async function getRepository(owner, repository) {
   const response = await githubApi.get(
     `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repository)}`,
@@ -53,6 +59,13 @@ export async function getRepository(owner, repository) {
   return response.data;
 }
 
+/**
+ * Busca uma página de repositórios de um usuário já ordenada pela API adequada.
+ *
+ * Ordenações por estrelas usam a Search API, pois `/users/{username}/repos`
+ * não oferece ordenação por popularidade. Ordenações por nome e atualização
+ * usam o endpoint de repositórios do usuário.
+ */
 export async function getUserRepositories({
   username,
   sortBy = 'stars_desc',
@@ -69,6 +82,9 @@ export async function getUserRepositories({
   return getUserRepositoriesFromList(username, sortConfig, normalizedPage, totalCount);
 }
 
+/**
+ * Consulta a Search API para ordenações por estrelas.
+ */
 async function getUserRepositoriesFromSearch(username, sortConfig, page) {
   const response = await githubApi.get('/search/repositories', {
     params: {
@@ -94,6 +110,9 @@ async function getUserRepositoriesFromSearch(username, sortConfig, page) {
   };
 }
 
+/**
+ * Consulta o endpoint de repositórios do usuário para ordenações suportadas nativamente.
+ */
 async function getUserRepositoriesFromList(username, sortConfig, page, totalCount) {
   const response = await githubApi.get(`/users/${encodeURIComponent(username)}/repos`, {
     params: {
@@ -121,15 +140,24 @@ async function getUserRepositoriesFromList(username, sortConfig, page, totalCoun
   };
 }
 
+/**
+ * Normaliza uma página recebida da URL ou da UI.
+ */
 function normalizePage(page) {
   const parsedPage = Number.parseInt(page, 10);
   return Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 }
 
+/**
+ * Calcula o total de páginas para o tamanho fixo da listagem.
+ */
 function getTotalPages(totalCount) {
   return Math.ceil(totalCount / REPOSITORIES_PER_PAGE);
 }
 
+/**
+ * Extrai a última página do header Link enviado pela API do GitHub.
+ */
 function getLastPageFromLinkHeader(linkHeader) {
   if (!linkHeader) return 0;
 

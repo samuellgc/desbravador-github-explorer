@@ -1,5 +1,8 @@
 import { navigateTo } from '../router.js';
 
+/**
+ * Renderiza a página inicial com o formulário de busca por usuário do GitHub.
+ */
 export function renderHomePage(app) {
   app.innerHTML = `
     <section class="row justify-content-center">

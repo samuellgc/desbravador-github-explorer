@@ -4,6 +4,9 @@ import { errorTemplate, loadingTemplate } from '../components/feedback.js';
 import { formatDate, formatNumber } from '../utils/format.js';
 import { escapeHtml, safeGithubUrl, textOrFallback } from '../utils/security.js';
 
+/**
+ * Renderiza a página de detalhes de um repositório.
+ */
 export async function renderRepositoryPage(app, owner, repositoryName) {
   app.innerHTML = loadingTemplate(`Buscando detalhes de ${owner}/${repositoryName}...`);
 
@@ -20,6 +23,9 @@ export async function renderRepositoryPage(app, owner, repositoryName) {
   }
 }
 
+/**
+ * Monta o template HTML da página de detalhes de repositório.
+ */
 function repositoryPageTemplate(repository) {
   const owner = repository.owner?.login || '';
   const repositoryUrl = safeGithubUrl(repository.html_url);
