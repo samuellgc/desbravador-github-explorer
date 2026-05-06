@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light;
+}
+
+body {
+  min-height: 100vh;
+  background: #f6f8fa;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-feature-settings: "kern";
+}
+
+#app:focus {
+  outline: none;
+}
+
+.search-card,
+.feedback-card {
+  max-width: 760px;
+}
+
+.avatar {
+  width: 144px;
+  height: 144px;
+  object-fit: cover;
+}
+
+.user-stats {
+  max-width: 960px;
+}
+
+.sort-control {
+  min-width: min(100%, 260px);
+}
+
+.repo-card {
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.repo-card:hover,
+.repo-card:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 0.75rem 1.5rem rgba(33, 37, 41, 0.12) !important;
+}
+
+.repo-card .stretched-link:focus-visible {
+  outline: 3px solid rgba(13, 110, 253, 0.35);
+  outline-offset: 4px;
+  border-radius: 0.375rem;
+}
+
+.repo-detail-card {
+  overflow: hidden;
+}
+
+.stat-card {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+}
+
+footer {
+  background: #fff;
+}
