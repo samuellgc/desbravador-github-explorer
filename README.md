@@ -4,9 +4,7 @@ Aplicação client-side para consultar a API REST do GitHub, buscar um usuário,
 
 ## Demo
 
-```txt
-[Demo URL](https://gentle-lebkuchen-76bf6b.netlify.app/)
-```
+[URL](https://gentle-lebkuchen-76bf6b.netlify.app/)
 
 ## Tecnologias
 
