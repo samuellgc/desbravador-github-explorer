@@ -33,11 +33,11 @@ Aplicação client-side para consultar a API REST do GitHub, buscar um usuário,
 
 ## Rotas
 
-| Rota | Descrição |
-| --- | --- |
-| `/` | Tela inicial com busca de usuário |
+| Rota                                      | Descrição                                               |
+| ----------------------------------------- | ------------------------------------------------------- |
+| `/`                                       | Tela inicial com busca de usuário                       |
 | `/users/:username?sort=stars_desc&page=1` | Detalhes do usuário e listagem paginada de repositórios |
-| `/repos/:owner/:repository` | Detalhes de um repositório |
+| `/repos/:owner/:repository`               | Detalhes de um repositório                              |
 
 ## APIs consumidas
 
@@ -102,28 +102,6 @@ npm run build
 - [`docs/TECHNICAL_DECISIONS.md`](docs/TECHNICAL_DECISIONS.md): decisões técnicas e seus impactos.
 - [`docs/SECURITY.md`](docs/SECURITY.md): medidas de segurança e limites conhecidos.
 - [`docs/TESTING.md`](docs/TESTING.md): estratégia de testes e CI.
-
-## Hospedagem sugerida
-
-### Netlify
-
-1. Suba o projeto para o GitHub.
-2. Crie um novo site no Netlify conectado ao repositório.
-3. Use estes comandos:
-
-```txt
-Build command: npm run build
-Publish directory: dist
-```
-
-O arquivo `public/_redirects` já está configurado para permitir recarregar rotas como `/users/octocat` sem erro 404.
-
-### Surge
-
-```bash
-npm run build
-npx surge dist
-```
 
 ## Observações de segurança e performance
 
